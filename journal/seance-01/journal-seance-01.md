@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Numéro ETU** | |
+| **Numéro ETU** | ETU000739 |
 | **Nom et prénom** | |
 | **Date** | |
 | **Durée réelle** | |

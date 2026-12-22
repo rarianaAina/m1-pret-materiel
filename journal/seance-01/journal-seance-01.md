@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 21:40 | 1 | Trous de `liste.html` complétés, 3 équipements ajoutés (Prêté, En panne), page validée avec le Nu HTML Checker en local : aucune erreur | Je ne savais pas par où commencer ; j'avais mis des `div class="header"`, `nav`, `content`, `footer` au lieu des balises sémantiques ; états « En prêt » et « En réparation » non conformes ; validateur W3C en ligne hors service | Indices et relecture par l'IA (voir journal IA) ; balises remplacées par `header`, `nav`, `main`, `footer` ; états corrigés ; validateur local `vnu.jar` |
 | 22:00 | 2 | Trous de `formulaire.html` complétés, squelette de `liste.html` copié (en-tête, navigation, `main`, pied de page), validation native testée dans le navigateur (champ vide, e-mail incorrect, clic sur un `label`), page validée avec le Nu HTML Checker : aucune erreur | Première version sans le squelette de la page ; MIC-004 absent de la liste déroulante | Squelette repris de `liste.html`, MIC-004 ajouté, après relecture par l'IA |
-| | 3 | | | |
+| 22:20 | 3 | Bootstrap 5.3 ajouté (CSS et JS par CDN) dans `liste.html` et `formulaire.html` : barre de navigation repliable avec lien actif, contenu dans un `container`, tableau rayé avec survol et pastilles d'état (vert, orange, rouge), bouton « Voir » petit à contour bleu, champs `form-control`, dates côte à côte dès `md` (`col-md-6`), bouton plein, pied de page discret et centré. Pages validées : aucune erreur | Rechercher une nouvelle fois les classes Bootstrap ; avertissement du validateur (pas de titre `h1`) ; lien de la marque différent entre les deux pages | Titres principaux passés en `h1`, marque pointant vers `index.html` sur les deux pages, après relecture par l'IA |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -112,6 +112,16 @@ Avoir un peu de confiance et revérifier les bases
 - **Réponse rejetée ou modifiée** : aucune.
 - **Vérification effectuée** : Dans le navigateur
 - **Apprentissage** : Rappel surtout de ce qui a été appris avant
+
+### Échange n° 6
+
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** : `liste.html` et `formulaire.html` habillés avec Bootstrap, en recherchant les classes.
+- **Prompt envoyé** : « C'est fait, relis liste.html et formulaire.html » (demande de relecture), puis deux relectures après correction.
+- **Réponse retenue** : les 7 points du cahier des charges sont respectés ; corriger le lien de la marque (`#` dans `formulaire.html`, `index.html` dans `liste.html`) ; passer le titre principal en `h1` pour supprimer l'avertissement du validateur.
+- **Réponse rejetée ou modifiée** : aucune.
+- **Vérification effectuée** : validateur local (`vnu.jar`) : aucune erreur ni avertissement sur les deux pages.
+- **Apprentissage** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

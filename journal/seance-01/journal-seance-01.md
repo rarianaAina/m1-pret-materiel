@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Numéro ETU** | ETU000739 |
-| **Nom et prénom** | |
-| **Date** | |
-| **Durée réelle** | |
-| **Dépôt public** | |
+| **Nom et prénom** | ANDRIAMIADANA Rariana Aina |
+| **Date** | 22 Décembre 2026 |
+| **Durée réelle** |  |
+| **Dépôt public** | https://github.com/rarianaAina/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
 
@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☒ | ☐ | ☐ |
+| Tests responsive | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 21:40 | 1 | Trous de `liste.html` complétés, 3 équipements ajoutés (Prêté, En panne), page validée avec le Nu HTML Checker en local : aucune erreur | Je ne savais pas par où commencer ; j'avais mis des `div class="header"`, `nav`, `content`, `footer` au lieu des balises sémantiques ; états « En prêt » et « En réparation » non conformes ; validateur W3C en ligne hors service | Indices et relecture par l'IA (voir journal IA) ; balises remplacées par `header`, `nav`, `main`, `footer` ; états corrigés ; validateur local `vnu.jar` |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : meta viewport sert surtout à gérer la taille de l'écran surtout sur smartphone. On sépare thead et tbody pour séparer les titres et les données. 
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
@@ -59,26 +59,49 @@ Une ligne par étape, remplie pendant le travail.
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
+Outil utilisé : Claude (Claude Code dans VS Code).
+
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : aucun essai seul, je ne savais pas par où commencer.
+- **Prompt envoyé** : « Mais moi je ne sais pas le faire »
+- **Réponse retenue** (résumé) : un indice par trou, sans la réponse complète : code de langue en 2 lettres, encodage UTF-8, balises d'en-tête, de navigation, de contenu principal et de pied de page, lien « Voir » vers la page détail.
+- **Réponse rejetée ou modifiée**, avec la raison : aucune.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : page ouverte dans le navigateur.
 - **Apprentissage** (une phrase, avec vos mots) :
-
+Il faut vraiment avoir de l'initiative quand même avant de discuter avec l'IA
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** : page complétée seul avec les indices.
+- **Prompt envoyé** : « Liste est complété » (demande de relecture), puis deux relectures après correction.
+- **Réponse retenue** : remplacer les `div` par `header`, `nav`, `main`, `footer` ; compléter le lien `detail.html` ; ajouter 3 équipements ; utiliser les états exacts « Prêté » et « En panne » imposés par le TP.
+- **Réponse rejetée ou modifiée** : aucune.
+- **Vérification effectuée** : relecture du fichier, puis validateur.
 - **Apprentissage** :
+Je ne m'étais pas souvenu qu'il fallait mettre les noms comme footer comme nom de balise directement.
+### Échange n° 3
 
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** : validator.w3.org ouvert : service hors ligne (incident de sécurité des 19 et 20 décembre 2026).
+- **Prompt envoyé** : capture de la page d'incident du W3C.
+- **Réponse retenue** : utiliser le Nu HTML Checker (même moteur que le validateur du W3C) en local : `java -jar F:\outils\vnu\vnu.jar seance-01\liste.html`. Installation faite par l'IA.
+- **Réponse rejetée ou modifiée** : aucune.
+- **Vérification effectuée** : commande lancée moi-même, aucune erreur affichée.
+- **Apprentissage** :
+Qu'on pouvait avoir ce check hors ligne pour tester nos codes
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** : Je savais déjà que le thead et tbody étaient dans un tableau mais je voulais m'assurer
+- **Prompt envoyé** : « Tu peux me confirmer ces réponses ? » (questions du TP sur `meta viewport`, `thead` et `tbody`)
+- **Réponse retenue** : `meta viewport` fait prendre à la page la vraie largeur de l'écran du téléphone, au lieu d'une largeur d'ordinateur réduite ; `thead` et `tbody` séparent les titres des colonnes et les données (accessibilité, CSS, impression, remplissage par PHP en séance 2).
+- **Réponse rejetée ou modifiée** : réponse réécrite avec mes mots, plus courte.
+- **Vérification effectuée** : 
+- **Apprentissage** :
+Avoir un peu de confiance et revérifier les bases
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -87,7 +110,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Structure faite avec `div class="header"`, `nav`, `content`, `footer` | Balises sémantiques HTML5 non connues | Remplacées par `header`, `nav`, `main`, `footer` | Il faut vraiment revoir les capacités de base |
+| États « En prêt » et « En réparation » dans le tableau | Valeurs inventées, différentes de celles du TP | Remplacées par « Prêté » et « En panne » | Relire l'énoncé et reprendre exactement les valeurs imposées |
+| validator.w3.org indisponible | Service du W3C coupé après une intrusion | Nu HTML Checker en local (`vnu.jar`) | Garder le validateur local comme solution de secours |
 
 ---
 

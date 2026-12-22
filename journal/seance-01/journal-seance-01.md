@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 21:40 | 1 | Trous de `liste.html` complétés, 3 équipements ajoutés (Prêté, En panne), page validée avec le Nu HTML Checker en local : aucune erreur | Je ne savais pas par où commencer ; j'avais mis des `div class="header"`, `nav`, `content`, `footer` au lieu des balises sémantiques ; états « En prêt » et « En réparation » non conformes ; validateur W3C en ligne hors service | Indices et relecture par l'IA (voir journal IA) ; balises remplacées par `header`, `nav`, `main`, `footer` ; états corrigés ; validateur local `vnu.jar` |
-| | 2 | | | |
+| 22:00 | 2 | Trous de `formulaire.html` complétés, squelette de `liste.html` copié (en-tête, navigation, `main`, pied de page), validation native testée dans le navigateur (champ vide, e-mail incorrect, clic sur un `label`), page validée avec le Nu HTML Checker : aucune erreur | Première version sans le squelette de la page ; MIC-004 absent de la liste déroulante | Squelette repris de `liste.html`, MIC-004 ajouté, après relecture par l'IA |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` sert à identifier un élément unique sur la page, tandis que `name` sert surtout à nommer un champ lors de l'envoi d'un formulaire. C'est le `name` qui servira à PHP.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -102,6 +102,17 @@ Qu'on pouvait avoir ce check hors ligne pour tester nos codes
 - **Vérification effectuée** : 
 - **Apprentissage** :
 Avoir un peu de confiance et revérifier les bases
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt** : trous du formulaire complétés seul, page testée dans le navigateur, réponse sur `id` et `name` écrite seul.
+- **Prompt envoyé** : « J'ai rempli le formulaire et j'ai testé sur un navigateur » (demande de relecture), puis une deuxième relecture après correction.
+- **Réponse retenue** : les 4 trous étaient justes ; il manquait le squelette de la page (`DOCTYPE`, `head`, `header`, `nav`, `main`, `footer`) et MIC-004 dans la liste ; il manquait aussi la 2e partie de la question (lequel sert à PHP). L'IA a donné un indice, j'ai trouvé `name`, puis elle a confirmé : PHP lit les valeurs avec `$_POST['email']`.
+- **Réponse rejetée ou modifiée** : aucune.
+- **Vérification effectuée** : Dans le navigateur
+- **Apprentissage** : Rappel surtout de ce qui a été appris avant
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---

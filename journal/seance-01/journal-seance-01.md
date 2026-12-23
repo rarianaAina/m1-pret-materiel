@@ -121,7 +121,7 @@ Avoir un peu de confiance et revérifier les bases
 - **Réponse retenue** : les 7 points du cahier des charges sont respectés ; corriger le lien de la marque (`#` dans `formulaire.html`, `index.html` dans `liste.html`) ; passer le titre principal en `h1` pour supprimer l'avertissement du validateur.
 - **Réponse rejetée ou modifiée** : aucune.
 - **Vérification effectuée** : validateur local (`vnu.jar`) : aucune erreur ni avertissement sur les deux pages.
-- **Apprentissage** :
+- **Apprentissage** : Revue de bootstrap
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

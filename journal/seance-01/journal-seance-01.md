@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21:40 | 1 | Trous de `liste.html` complétés, 3 équipements ajoutés (Prêté, En panne), page validée avec le Nu HTML Checker en local : aucune erreur | Je ne savais pas par où commencer ; j'avais mis des `div class="header"`, `nav`, `content`, `footer` au lieu des balises sémantiques ; états « En prêt » et « En réparation » non conformes ; validateur W3C en ligne hors service | Indices et relecture par l'IA (voir journal IA) ; balises remplacées par `header`, `nav`, `main`, `footer` ; états corrigés ; validateur local `vnu.jar` |
 | 22:00 | 2 | Trous de `formulaire.html` complétés, squelette de `liste.html` copié (en-tête, navigation, `main`, pied de page), validation native testée dans le navigateur (champ vide, e-mail incorrect, clic sur un `label`), page validée avec le Nu HTML Checker : aucune erreur | Première version sans le squelette de la page ; MIC-004 absent de la liste déroulante | Squelette repris de `liste.html`, MIC-004 ajouté, après relecture par l'IA |
 | 22:20 | 3 | Bootstrap 5.3 ajouté (CSS et JS par CDN) dans `liste.html` et `formulaire.html` : barre de navigation repliable avec lien actif, contenu dans un `container`, tableau rayé avec survol et pastilles d'état (vert, orange, rouge), bouton « Voir » petit à contour bleu, champs `form-control`, dates côte à côte dès `md` (`col-md-6`), bouton plein, pied de page discret et centré. Pages validées : aucune erreur | Rechercher une nouvelle fois les classes Bootstrap ; avertissement du validateur (pas de titre `h1`) ; lien de la marque différent entre les deux pages | Titres principaux passés en `h1`, marque pointant vers `index.html` sur les deux pages, après relecture par l'IA |
-| | 4 | | | |
+| 19:40 | 4 | Captures de `liste.html` et `formulaire.html` à 360, 768 et 1280 px (mode appareil de Chrome), rangées dans `captures/` (`liste-360.png`…). À 360 px, le tableau défile sur le côté grâce à `table-responsive` : pas de débordement de la page | Je ne savais pas comment faire les captures ; noms de fichiers automatiques illisibles | Étapes de capture données par l'IA (F12, Ctrl+Maj+M, « capture en taille réelle ») ; fichiers renommés avec leur largeur |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : la navigation se replie à 991 px et en dessous (dès 992 px elle s'affiche en entier). C'est la classe `navbar-expand-lg` qui commande ce seuil.
 
 ---
 

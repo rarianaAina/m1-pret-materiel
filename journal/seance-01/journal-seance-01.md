@@ -99,8 +99,8 @@ Qu'on pouvait avoir ce check hors ligne pour tester nos codes
 - **Prompt envoyé** : « Tu peux me confirmer ces réponses ? » (questions du TP sur `meta viewport`, `thead` et `tbody`)
 - **Réponse retenue** : `meta viewport` fait prendre à la page la vraie largeur de l'écran du téléphone, au lieu d'une largeur d'ordinateur réduite ; `thead` et `tbody` séparent les titres des colonnes et les données (accessibilité, CSS, impression, remplissage par PHP en séance 2).
 - **Réponse rejetée ou modifiée** : réponse réécrite avec mes mots, plus courte.
-- **Vérification effectuée** : 
-- **Apprentissage** :
+- **Vérification effectuée** : J'ai donc demandé à une IA et fais les tests dans le navigateur
+- **Apprentissage** : 
 Avoir un peu de confiance et revérifier les bases
 
 ### Échange n° 5
@@ -139,10 +139,10 @@ Avoir un peu de confiance et revérifier les bases
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B, charte ITU.
+- **Démarche suivie** : redéfinition dans `css/style.css` des variables CSS de Bootstrap `--bs-primary` (bleu `#222E76`) et `--bs-success` (vert `#76B729`), avec leurs versions `-rgb` ; constat que les boutons restaient bleu Bootstrap ; lecture de la documentation (page Buttons, section CSS variables) puis redéfinition des variables `--bs-btn-*` sur `.btn-primary`, `.btn-outline-primary` et `.btn-success` ; fichier validé avec le Nu HTML Checker.
+- **Résultat** (captures dans `journal/seance-01/captures/`) : boutons « Voir », « Emprunter » et « Enregistrer le prêt » en bleu ITU, survol compris ; pastilles « Disponible » en vert ITU, sur les trois pages (capture `defi-b-1280.png`).
+- **Limites constatées** : la bordure de `.btn-primary` reste bleu Bootstrap au moment du clic (`--bs-btn-active-border-color` non redéfinie) ; le lien « Retour à la liste » reste bleu Bootstrap (`--bs-link-color` non redéfinie) ; la règle `.btn-success` ne sert à aucun bouton des pages.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -159,47 +159,54 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> - `header` : c'est pour l'en-tête d'une page
+> - `nav` : c'est pour des liens de navigation
+> - `main` : c'est là où se trouve le conenu principal de la page
+> - `footer` : c'est la partie du pied de page
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> C'est pour l'utilisation des formulaires, dans des formulaires par exemples cela facilite les selections et l'utilisations des données dans les champs.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> À 500 px : cela n'a aucun effet sur l'écran.
+>
+> À 900 px : l'élement occupe 6 colonnes sur 12 de l'écran car Bootstrap utilise un système de grille à 12 colonnes.
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> Encore à apprendre.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> Ça dépend de la déclaration, il y a par exemple la mention `!important` qui prime sur les 2, la spécificité de la classe. Et si les deux ont les mêmes importances, c'est la dernière classe déclarée qui l'emporte.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Intérêts : rapidité de développement, réutilisation des classes.
+>
+> Inconvénients : personnalisation assez difficile parfois, donc des interfaces assez monotones.
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : une revue de structure d'une page HTML. Réutilisation manuelle de Bootstrap. Savoir lire les documentations et devoir comprendre ce que l'IA répond.
+- **Une notion encore floue** : il faut revoir Bootstrap.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune.
+- **Part du travail assistée par l'IA** (estimation en %) : 40 % (vu que l'écriture du journal se fait par l'IA pour garder les bonnes mises en page).
+- **Question à poser en début de séance 2** : aucune.
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☒ | ☐ | ☐ |
+| Tests responsive | ☐ | ☒ | ☐ | ☐ |
 
 ---
 

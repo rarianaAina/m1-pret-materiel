@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 22:30 | 1 | Mise en place : `seance-01` copié en `seance-02`, pages renommées en `.php`, dossiers `data/` et `inc/`, `.gitignore` avec `data/*.sqlite` (faite par l'IA à ma demande). Trous de `schema.sql`, `inc/db.php` et `init.php` complétés ; `php init.php` lancé deux fois : 4 équipements à chaque fois ; `data/pret.sqlite` absent de `git status` | Documentation sur l'utilisation de SQLite | Lecture de la documentation |
-| | 2 | | | |
+| 23:00 | 2 | `liste.php` alimentée par la base : requête `SELECT` avec `query()` et `fetchAll()`, boucle `foreach`, textes échappés avec `e()`, pastille de couleur selon l'état (`if` / `elseif` / `else`), lien « Voir » vers `detail.php?id=…` avec `(int)`, message « Aucun équipement » si la liste est vide ; liste pleine et liste vide testées, HTML validé : aucune erreur | C'est de vraiment revoir comment écrire du PHP, comment faire des conditions | Message « Aucun équipement » ajouté après relecture par l'IA |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : la différence est juste syntaxique car les deux affichent la même chose. `(int)` sert à parser en entier, donc il faut d'abord parser l'id avant de le mettre dans l'URL.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

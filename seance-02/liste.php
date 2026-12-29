@@ -1,3 +1,12 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+
+$equipements = $pdo->query(
+    'SELECT * FROM equipements ORDER BY reference'
+)->fetchAll();
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -66,49 +75,52 @@
         </thead>
 
         <tbody>
-          <tr>
-            <td>VP-001</td>
-            <td>Vidéoprojecteur</td>
-            <td>
-              <span class="badge bg-success">Disponible</span>
-            </td>
-            <td>
-              <a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a>
-            </td>
-          </tr>
 
-          <tr>
-            <td>CAM-002</td>
-            <td>Caméra</td>
-            <td>
-              <span class="badge bg-warning text-dark">Prêté</span>
-            </td>
-            <td>
-              <a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a>
-            </td>
-          </tr>
+            <?php if (empty($equipements)): ?>
 
-          <tr>
-            <td>REC-003</td>
-            <td>Enregistreur audio</td>
-            <td>
-              <span class="badge bg-success">Disponible</span>
-            </td>
-            <td>
-              <a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a>
-            </td>
-          </tr>
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">
+                        Aucun équipement
+                    </td>
+                </tr>
 
-          <tr>
-            <td>MIC-004</td>
-            <td>Microphone</td>
-            <td>
-              <span class="badge bg-danger">En panne</span>
-            </td>
-            <td>
-              <a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a>
-            </td>
-          </tr>
+            <?php else: ?>
+
+                <?php foreach ($equipements as $eq): ?>
+                    <tr>
+                        <td><?= e($eq['reference']) ?></td>
+
+                        <td><?= e($eq['designation']) ?></td>
+
+                        <td>
+                            <?php if ($eq['etat'] === 'Disponible'): ?>
+                                <span class="badge bg-success">
+                                    <?= e($eq['etat']) ?>
+                                </span>
+
+                            <?php elseif ($eq['etat'] === 'Prêté'): ?>
+                                <span class="badge bg-warning text-dark">
+                                    <?= e($eq['etat']) ?>
+                                </span>
+
+                            <?php else: ?>
+                                <span class="badge bg-danger">
+                                    <?= e($eq['etat']) ?>
+                                </span>
+                            <?php endif; ?>
+                        </td>
+
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary"
+                              href="detail.php?id=<?= (int) $eq['id'] ?>">
+                                Voir
+                            </a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+
+            <?php endif; ?>
+
         </tbody>
 
       </table>

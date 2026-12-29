@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☒ | ☐ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☒ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☒ | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 22:30 | 1 | Mise en place : `seance-01` copié en `seance-02`, pages renommées en `.php`, dossiers `data/` et `inc/`, `.gitignore` avec `data/*.sqlite` (faite par l'IA à ma demande). Trous de `schema.sql`, `inc/db.php` et `init.php` complétés ; `php init.php` lancé deux fois : 4 équipements à chaque fois ; `data/pret.sqlite` absent de `git status` | Documentation sur l'utilisation de SQLite | Lecture de la documentation |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : j'ai relancé 2 fois la commande `php init.php` et j'ai 4 équipements de nouveau car dans le script, j'ai `DROP TABLE IF EXISTS` donc tout est recréé. `ERRMODE_EXCEPTION` est une gestion d'exception pour que PHP retourne une exception pour une erreur constatée. Le fichier `.sqlite` est la base de données donc il ne faut pas le versionner.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 

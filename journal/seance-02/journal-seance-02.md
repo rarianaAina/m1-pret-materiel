@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 22:30 | 1 | Mise en place : `seance-01` copié en `seance-02`, pages renommées en `.php`, dossiers `data/` et `inc/`, `.gitignore` avec `data/*.sqlite` (faite par l'IA à ma demande). Trous de `schema.sql`, `inc/db.php` et `init.php` complétés ; `php init.php` lancé deux fois : 4 équipements à chaque fois ; `data/pret.sqlite` absent de `git status` | Documentation sur l'utilisation de SQLite | Lecture de la documentation |
 | 23:00 | 2 | `liste.php` alimentée par la base : requête `SELECT` avec `query()` et `fetchAll()`, boucle `foreach`, textes échappés avec `e()`, pastille de couleur selon l'état (`if` / `elseif` / `else`), lien « Voir » vers `detail.php?id=…` avec `(int)`, message « Aucun équipement » si la liste est vide ; liste pleine et liste vide testées, HTML validé : aucune erreur | C'est de vraiment revoir comment écrire du PHP, comment faire des conditions | Message « Aucun équipement » ajouté après relecture par l'IA |
-| | 3 | | | |
+| 22:00 à 23:30 | 3 | `formulaire.php` : même page pour l'affichage (GET) et le traitement (POST) ; liste déroulante des seuls équipements disponibles, lue dans la base, présélection par `?equipement=` ; validation côté serveur (nom, e-mail avec `filter_var`, dates avec `DateTime::createFromFormat`, retour non antérieur à la sortie, équipement disponible) ; toutes les erreurs listées, valeurs saisies conservées et échappées ; transaction : passage à « Prêté » (`UPDATE` avec contrôle de `rowCount()`) puis `INSERT` du prêt, requêtes préparées, `rollBack()` en cas d'erreur ; redirection vers `liste.php` | Comment mettre des fonctions PHP, comment utiliser la documentation officielle et ses codes en fonction de ce dont j'ai besoin | Documentation officielle de PHP ; ligne vide avant `<?php` supprimée après relecture par l'IA |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Alerte listant toutes les erreurs (nom, e-mail, deux dates, équipement) | Oui |
+| E-mail invalide | Erreur « L'adresse e-mail est invalide. », valeurs saisies conservées | Oui |
+| Retour antérieur à la sortie | Erreur « La date de retour ne peut pas être antérieure à la date de sortie. » | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Redirection vers la liste, l'équipement passe à « Prêté » | Oui |
+| Actualisation (F5) après enregistrement | F5 ne recrée pas de prêt | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Message « Cet équipement n'existe pas ou n'est plus disponible. », aucun prêt enregistré | Oui |
 
 ---
 
